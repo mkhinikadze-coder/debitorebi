@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2f4b6e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>დებიტორები</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
@@ -17,30 +17,110 @@ input:disabled{background:#eef0f3}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 label{font-size:12px;color:#6b7280;display:block}
 table{border-collapse:collapse;width:100%}th,td{padding:7px 8px;border-bottom:1px solid #eee;text-align:left}th{font-size:12px;color:#6b7280}
-tr.c{cursor:pointer}tr.c:hover{background:#f3f4f6}.wrap{overflow-x:auto}
+tr.c{cursor:pointer}tr.c:hover{background:#f3f4f6}.lt{background:#fdebd9}input[type=date]{min-width:135px}.wrap{overflow-x:auto}
 .ok{background:#e8f5ee}.part{background:#fdf3dc}.late{background:#fbe6e3}.wait{background:#f3f4f6}
 td input,td select{min-width:85px;padding:5px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.bar input{flex:1;min-width:180px;width:auto}
 .hidden{display:none}#login{max-width:340px;margin:60px auto}#login input{margin:6px 0}
-</style></head><body>
-<header><b>დებიტორების ბაზა</b><span id="me"></span></header>
+.tg{padding:2px 8px;border-radius:10px;font-size:12px}.tg.f{background:#e8f5ee;color:#2e7d4f}.tg.r{background:#e6eef9;color:#2f4b6e}.tg.b{background:#f1e8f7;color:#6b3f8a}.fl td{background:#eef1f5;font-size:13px}body{background:#eef1f5}header{background:linear-gradient(90deg,#1f3a5f,#2f4b6e);padding:14px 28px;box-shadow:0 2px 8px #0002}header b{font-size:18px}
+main{max-width:1600px;margin:22px auto;padding:0 28px}
+.card{border:0;border-radius:12px;box-shadow:0 1px 3px #0001,0 4px 14px #0000000a;padding:18px 20px;margin-bottom:16px}.card h3{font-size:16px;color:#1f3a5f}
+.cards{grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-bottom:16px}.cards .card{margin:0}
+.k{padding:7px 0;border-bottom:1px solid #f0f2f5}.k:last-child{border:0}.k b{font-size:17px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:16px}
+.tile{background:#fff;border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px #0001,0 4px 14px #0000000a;border-top:4px solid #2f4b6e}
+.tile .n{font-size:34px;font-weight:700;line-height:1.1}.tile .l{color:#6b7280;font-size:13px;margin-top:4px}
+.tile.g{border-color:#2e7d4f}.tile.b{border-color:#3b82c4}.tile.p{border-color:#d49a1f}.tile.v{border-color:#8a5bb0}.tile.r{border-color:#c0392b}.tile.r .n{color:#c0392b}
+.mx th,.mx td{text-align:center;padding:10px}.mx th:first-child,.mx td:first-child{text-align:left;font-weight:600}.mx .tt td{background:#f4f6f9;font-weight:700}
+td,th{padding:10px 12px}tr.c:nth-child(even){background:#fafbfc}tr.c:hover{background:#eef3fa}.fl td{background:#e4eaf2;color:#1f3a5f;padding:8px 12px}
+button,input,select{border-radius:8px}button{padding:9px 16px}.bar2{position:relative;height:10px;background:#e5e9f0;border-radius:6px;min-width:140px}.bar2 i,.bar2 b{position:absolute;left:0;top:0;height:100%;border-radius:6px}.bar2 i{background:#c9d6ea}.bar2 b{background:#2e7d4f}.cm td{background:#e6eef9!important;font-weight:600}.fu td{color:#6b7280}.tt td{background:#f4f6f9}tr.mr{cursor:pointer}tr.mr:hover td{background:#dfe9f6}@media(max-width:720px){
+main{padding:0 10px;margin:12px auto}header{padding:10px 12px;flex-wrap:wrap}#me{font-size:12px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+input,select{font-size:16px}button{padding:11px 14px}.bar button,.bar select{flex:1 1 auto}.bar>input{min-width:100%}
+.card{padding:14px}.cards{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr);gap:10px}.tile{padding:12px 14px}.tile .n{font-size:26px}.k b{font-size:15px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+#lt thead,#st thead{display:none}#lt,#lt tbody,#st,#st tbody{display:block}
+#tb tr.c{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 12px;border-bottom:1px solid #e5e9f0}
+#tb tr.c td{padding:0;border:0}#tb tr.c td:empty{display:none}
+#tb tr.c td:nth-child(1){grid-column:1/-1;font-weight:600;font-size:16px}
+#tb tr.c td:nth-child(2)::before{content:'სართული ';color:#6b7280}#tb tr.c td:nth-child(3)::before{content:'№ ';color:#6b7280}#tb tr.c td:nth-child(4){color:#6b7280}
+#tb tr.c td:nth-child(2){grid-column:1;grid-row:2}#tb tr.c td:nth-child(3){grid-column:2;grid-row:2;text-align:right}#tb tr.c td:nth-child(4){grid-column:1;grid-row:3}#tb tr.c td:nth-child(5){grid-column:2;grid-row:3;text-align:right}#tb tr.c td:nth-child(6){grid-column:1;grid-row:4}#tb tr.c td:nth-child(7){grid-column:2;grid-row:4;text-align:right;font-weight:600}
+#tb tr.fl,#tb tr.fl td{display:block}
+#rows tr,#irow tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:12px 4px;border-bottom:1px solid #e5e9f0}
+#rows td,#irow td{padding:0;border:0}#rows td::before,#irow td::before{content:attr(data-l);display:block;font-size:11px;color:#6b7280}
+#irow td:first-child,#rows td.sx{grid-column:1/-1}
+}.vw{padding:2px 10px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap;display:inline-block}
+.vw.pan{background:#fdf0d5;color:#9a6a00}.vw.sdr{background:#d3e4fb;color:#0b4a9e}.vw.sdl{background:#d6f0f3;color:#0b7285}.vw.mt{background:#e0f1e1;color:#2e6b34}</style></head><body>
+<header><div><b>დებიტორების ბაზა</b> <small style="opacity:.6;margin-left:8px">ვერსია 05.12-1</small></div><div style="display:flex;align-items:center;gap:14px"><span id="me"></span><div id="mw" class="hidden" style="position:relative"><button class="g" id="mn">მენიუ ▾</button><div id="mm" class="card hidden" style="position:absolute;right:0;top:44px;z-index:50;width:280px;max-height:80vh;overflow:auto;padding:6px"><button class="g" id="cs" style="width:100%;margin:3px 0">სატესტო გრაფიკი</button><button class="g adm hidden" id="usr" style="width:100%;margin:3px 0">მომხმარებლები</button><button class="g adm hidden" id="pk" style="width:100%;margin:3px 0">პარკინგების მონიშვნა ნომრიდან</button><button class="g adm hidden" id="flr" style="width:100%;margin:3px 0">სართულების შევსება ბინის ნომრიდან</button><button class="g ex hidden" id="exp" style="width:100%;margin:3px 0">Excel-ში გადმოწერა</button><button class="g adm hidden" id="imp" style="width:100%;margin:3px 0">იმპორტი ექსელიდან</button><button class="d adm hidden" id="clr" style="width:100%;margin:3px 0">ბაზის სრული გასუფთავება</button><button class="g" id="out" style="width:100%;margin:3px 0">გასვლა</button></div></div></div><input type="file" id="fi" accept=".xlsx,.xls" class="hidden"></header>
 <main>
 <div id="login" class="card hidden"><h3>შესვლა</h3>
 <form id="lf"><input id="em" type="email" placeholder="ელფოსტა" required><input id="pw" type="password" placeholder="პაროლი" required>
 <button style="width:100%;margin-top:6px">შესვლა</button><p id="err" class="red"></p></form></div>
 <div id="list" class="hidden">
-<div class="cards" id="sums"></div>
-<div class="bar"><input id="q" placeholder="ძებნა: სახელი, ბინა, ტელეფონი"><button id="new">+ ახალი კლიენტი</button><button class="g" id="exp">Excel-ში გადმოწერა</button><button class="g" id="out">გასვლა</button></div>
-<div class="card wrap"><table><thead><tr><th>სახელი გვარი</th><th>სართული</th><th>ბინა</th><th>სტატუსი</th><th>დარჩენილი</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div id="sums"></div>
+<div class="bar"><input id="q" placeholder="ძებნა: სახელი, ბინა, სართული, ტელეფონი"><select id="sf" style="width:auto"><option value="all">ყველა</option><option value="sold">გაყიდული</option><option value="free">გასაყიდი</option><option value="res">დაჯავშნილი</option><option value="barter">ბარტერი</option></select><select id="kf" style="width:auto"><option value="all">ყველა ტიპი</option><option value="apt">ბინა</option><option value="park">პარკინგი</option><option value="com">კომერციული</option></select><select id="vf" style="width:auto"><option value="all">ყველა ხედი</option><option value="pan">პანორამული</option><option value="sdl">ზღვის ხედი გვერდითი</option><option value="sdr">ზღვის ხედი პირდაპირი</option><option value="mt">მთის ხედი</option></select><label style="display:flex;align-items:center;gap:5px;color:#c0392b;font-size:14px;cursor:pointer"><input type="checkbox" id="ovf" style="flex:none;min-width:0;width:auto;margin:0"> ვადაგადაცილებული <span id="ovn"></span></label><label style="display:flex;align-items:center;gap:5px;color:#2e7d4f;font-size:14px;cursor:pointer"><input type="checkbox" id="frf" style="flex:none;min-width:0;width:auto;margin:0"> გასაყიდი ბინები <span id="frn"></span></label><label style="display:flex;align-items:center;gap:5px;color:#2f4b6e;font-size:14px;cursor:pointer"><input type="checkbox" id="rcf" style="flex:none;min-width:0;width:auto;margin:0"> სულ მისაღები <span id="rcn"></span></label><button class="adm hidden" id="mo" style="background:#2e7d4f">შემოსავლები თვის ჭრილში</button><button id="new">+ ახალი კლიენტი / ბინა</button></div>
+<div class="mu" style="margin:-4px 0 10px;font-size:13px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">ხედის ფერები: <span class="vw pan">პანორამული</span><span class="vw sdr">ზღვის ხედი პირდაპირი</span><span class="vw sdl">ზღვის ხედი გვერდითი</span><span class="vw mt">მთის ხედი</span></div>
+<div class="card wrap"><table id="lt"><thead><tr><th>სახელი გვარი</th><th>სართული</th><th>ნომერი</th><th>ტიპი</th><th>ხედი</th><th>სტატუსი</th><th>დარჩენილი / ფასი</th></tr></thead><tbody id="tb"></tbody></table></div>
 </div>
 <div id="detail" class="hidden"></div>
+<div id="users" class="hidden"></div>
+<div id="months" class="hidden"></div>
+<div id="calc" class="hidden"></div>
 </main>
+<script>
+function convertSheet(XLSX, ws){
+  const cell=(r,c)=>ws[XLSX.utils.encode_cell({r:r-1,c:c-1})];
+  const num=x=>typeof x==='number'?x:null;
+  const parse=(cl,addr)=>{
+    if(!cl)return null;
+    const f=cl.f?String(cl.f).replace(/\s+/g,''):null;
+    if(f){let m;
+      if((m=f.match(/^\(?([\d.]+)\/([\d.]+)\)?$/)))return{a:+m[1],pc:'GEL',rate:+m[2]};
+      if((m=f.match(/^\(([\d.]+)\/([\d.]+)\)\+\(([\d.]+)\/([\d.]+)\)$/)))return{a:Math.round((m[1]/m[2]+m[3]/m[4])*100)/100,pc:null,rate:'',flag:'ორი გადახდის ჯამი (ფორმულა)'};
+      if(/^[A-Z]+\d+$/.test(f)&&num(cl.v)!==null)return{a:cl.v,pc:null,rate:''};
+      if(num(cl.v)!==null)return{a:cl.v,pc:null,rate:''};
+      return{skip:1,flag:addr+': ფორმულა «='+cl.f+'», შეამოწმე'};
+    }
+    if(typeof cl.v==='number')return{a:cl.v,pc:null,rate:''};
+    const s=String(cl.v??'').trim();let m;
+    if(!s||s==='~')return{skip:1,flag:addr+': უჯრაში ჩაწერილია «'+cl.v+'»'};
+    if((m=s.match(/^GEL\s*([\d,.]+)$/)))return{a:+m[1].replace(/,/g,''),pc:'GEL',rate:'',flag:addr+': ლარით, კურსი არ არის'};
+    if((m=s.match(/^\$\s*([\d\s]+)$/)))return{a:+m[1].replace(/\s/g,''),pc:null,rate:'',flag:addr+': ჩაწერილია «'+s+'»'};
+    return{skip:1,flag:addr+': უჯრაში ჩაწერილია «'+s+'», ხელით შეამოწმე'};
+  };
+  const range=XLSX.utils.decode_range(ws['!ref']);const out=[];const cur='USD';
+  for(let r=3;r<=range.e.r+1;r++){
+    const nm=cell(r,4);if(!nm||!String(nm.v).trim())continue;
+    const val=(c)=>{const x=cell(r,c);return x&&typeof x.v==='number'?x.v:0};
+    const G=val(7),H=val(8),flags=[],plan={},paid={};
+    for(let c=10;c<=170;c++)for(const [dest,rr] of [[plan,r],[paid,r+1]]){
+      const cl=cell(rr,c);const addr=XLSX.utils.encode_cell({r:rr-1,c:c-1});const p=parse(cl,addr);
+      if(!p)continue;if(p.flag)flags.push(p.flag.startsWith(addr)?p.flag:addr+': '+p.flag);if(p.skip)continue;dest[c]=p}
+    const cols=[...new Set([...Object.keys(plan),...Object.keys(paid)].map(Number))].sort((a,b)=>a-b);
+    let sched=[],start='',term=0;
+    if(cols.length){const c0=cols[0],c1=cols[cols.length-1],i=c0-10,y=2023+Math.floor((9+i)/12),m=(9+i)%12+1;start=y+'-'+String(m).padStart(2,'0');term=c1-c0+1;
+      for(let c=c0;c<=c1;c++){const pl=plan[c]?plan[c].a:0,pd=paid[c];sched.push({plan:Math.round(pl*100)/100,paid:pd?Math.round(pd.a*100)/100:'',pc:pd?(pd.pc||cur):cur,rate:pd?pd.rate:''})}}
+    const fp=cols.length&&plan[cols[0]]?plan[cols[0]].a:null;
+    const inside=sched.length&&H>0&&fp!==null&&Math.abs(fp-H)<.5;const down=inside?0:H;
+    const psum=sched.reduce((a,s)=>a+s.plan,0),diff=Math.round((G-down-psum)*100)/100;
+    if(sched.length&&Math.abs(diff)>.5)flags.push('გრაფიკის ჯამი ნაშთს არ ემთხვევა (სხვაობა '+diff+')');
+    let day=cell(r,9)&&typeof cell(r,9).v==='number'?cell(r,9).v:null;
+    if(day===null){day=5;flags.push('გადახდის დღე არ იყო მითითებული, ჩაწერილია 5')}
+    let B=cell(r,2)?cell(r,2).v:null;
+    if(B instanceof Date){const d=new Date(B.getTime()+432e5);B=d.getDate()+'.'+(d.getMonth()+1);flags.push('ხელშეკრულების №-ის ნაცვლად თარიღი იყო ჩაწერილი')}
+    const C=cell(r,3)?cell(r,3).v:null;let ph=cell(r,6)?cell(r,6).v:null;ph=ph==null?'':String(ph).trim().replace(/\s+/g,' ');
+    let note='ხელშ. №'+(B!=null?B:'—')+', '+(C||'—');if(flags.length)note+=' | შესამოწმებელი: '+flags.join('; ');
+    out.push({name:String(nm.v).trim(),floor:'',apt:cell(r,5)&&cell(r,5).v!=null?String(cell(r,5).v).trim():'',phone:ph,email:'',sqm:'',ppsqm:'',total:G,cur,down,term,start,day,sched,note,_flag:flags.length?1:0});
+  }
+  return out}
+
+</script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,collection,onSnapshot,doc,setDoc,deleteDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,collection,onSnapshot,doc,setDoc,deleteDoc,writeBatch,getDocs} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyBNa4B-0hf_a13g3wW2ohK2xGKnOPqLbrY",authDomain:"debitorebi-baza.firebaseapp.com",projectId:"debitorebi-baza",storageBucket:"debitorebi-baza.firebasestorage.app",messagingSenderId:"269292067281",appId:"1:269292067281:web:d2330c15d3328af967a8f0"});
 const auth=getAuth(app),db=getFirestore(app);
+const CONTRACT_URL='https://minde5ana-web.github.io/contracts/';
 const CUR=['USD','EUR','GEL'],SY={USD:'$',EUR:'€',GEL:'₾'};
 const $=s=>document.querySelector(s),r2=n=>Math.round((+n||0)*100)/100;
 const fm=(n,c)=>r2(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+SY[c];
@@ -50,56 +130,184 @@ const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 const conv=(a,p,c,r)=>{a=+a||0;r=+r||0;if(!a||p==c)return a;if(!r)return 0;return c=='GEL'?a*r:p=='GEL'?a/r:a*r};
 const rl=(p,c)=>p==c?'':c=='GEL'?`1 ${p} = ? ₾`:p=='GEL'?`1 ${c} = ? ₾`:`1 ${p} = ? ${c}`;
 const due=(c,i)=>{const [y,m]=(c.start||'').split('-').map(Number);if(!y)return null;const dim=new Date(y,m+i,0).getDate();return new Date(y,m-1+i,Math.min(+c.day||1,dim))};
-const tot=c=>r2((+c.sqm||0)*(+c.ppsqm||0));
+const tot=c=>c.status=='barter'?0:(+c.sqm&&+c.ppsqm)?r2(c.sqm*c.ppsqm):r2(+c.total||0);
 function calc(c){const s=c.sched||[],T=today(),total=tot(c),down=+c.down||0;let paid=0,req=down,cum=down;const cp=[],rows=[];
  s.forEach((x,i)=>{const p=conv(x.paid,x.pc,c.cur,x.rate),d=due(c,i),late=d&&d<=T,pl=+x.plan||0;paid+=p;cum+=pl;cp.push(cum);if(late)req+=pl;
-  rows.push({p,d,st:late?(p>=pl-.005?'ok':p>0?'part':'late'):(p>0?(p>=pl-.005?'ok':'part'):'wait')})});
+  const pdt=x.pdate?new Date(x.pdate+'T00:00:00'):null,dl=pdt&&d&&pdt>d?Math.round((pdt-d)/864e5):0;let st,tx;
+  if(pl<=.005&&p<=0){st='wait';tx=''}
+  else if(p>=pl-.005){st=dl?'lt':'ok';tx=dl?`გადაიხადა ${dl} დღით გვიან`:(pdt?'გადახდილია დროულად':'გადახდილია')}
+  else if(p>0){st='part';tx=`დააკლო ${fm(pl-p,c.cur)}`+(dl?`, გადაიხადა ${dl} დღით გვიან`:'')+(late?' · ვადა გასულია':'')}
+  else if(late){st='late';tx=`ვადაგადაცილებულია ${Math.round((T-d)/864e5)} დღით`}
+  else{st='wait';tx='ჯერ არ დამდგარა'}
+  rows.push({p,d,st,tx})});
  const rec=down+paid,ov=Math.max(0,r2(req-rec));let days=0;
  if(ov>0){const k=cp.findIndex((v,i)=>v>rec+.005&&rows[i].d&&rows[i].d<=T);if(k>=0)days=Math.round((T-rows[k].d)/864e5)}
  return{total,down,rec,rem:r2(total-rec),ov,days,rows,sum:r2(s.reduce((a,y)=>a+(+y.plan||0),0))}}
-let cur=null,clients=[],unsub=null;
-const go=v=>{['login','list','detail'].forEach(x=>$('#'+x).classList.toggle('hidden',x!=v))};
+let cur=null,clients=[],unsub=null,admin=false,P={},uunsub=null,UL=[];
+const can=k=>admin||!!P[k],isS=c=>!c.status||c.status=='sold',ST={sold:'გაყიდული',free:'გასაყიდი',res:'დაჯავშნილი',barter:'ბარტერი'};
+const KD={apt:'ბინა',park:'პარკინგი',com:'კომერციული'},kd=c=>c.kind||'apt';
+const VW={pan:'პანორამული',sdl:'ზღვის ხედი გვერდითი',sdr:'ზღვის ხედი პირდაპირი',mt:'მთის ხედი'};
+const go=v=>{['login','list','detail','users','months','calc'].forEach(x=>$('#'+x).classList.toggle('hidden',x!=v))};
 function renderList(){
- const S={};clients.forEach(c=>{const k=calc(c),s=S[c.cur]??={rec:0,rem:0,ov:0,n:0,late:0};s.rec+=k.rec;s.rem+=k.rem;s.ov+=k.ov;s.n++;if(k.ov>0)s.late++});
- $('#sums').innerHTML=CUR.filter(c=>S[c]).map(c=>`<div class="card"><h3>${c} · ${S[c].n} კლიენტი</h3><div class="k"><span>სულ მიღებული</span><b class="grn">${fm(S[c].rec,c)}</b></div><div class="k"><span>სულ მისაღები (დარჩენილი)</span><b>${fm(S[c].rem,c)}</b></div><div class="k"><span>ვადაგადაცილებული</span><b class="red">${fm(S[c].ov,c)}</b></div><div class="k"><span>მოვალე კლიენტი</span><b>${S[c].late}</b></div></div>`).join('')||'<p class="mu">ჯერ კლიენტი არ არის</p>';
- const q=$('#q').value.toLowerCase();
- $('#tb').innerHTML=clients.filter(c=>[c.name,c.apt,c.phone].join(' ').toLowerCase().includes(q)).sort((a,b)=>(a.name||'').localeCompare(b.name||'','ka')).map(c=>{const k=calc(c);
-  const st=k.ov>0?`<span class="red">● დაგვიანება${k.days?' '+k.days+' დღე':''} · ${fm(k.ov,c.cur)}</span>`:(k.total>0&&k.rem<=.005?'<span class="grn">გადახდილია</span>':'<span class="grn">რიგზეა</span>');
-  return`<tr class="c" data-id="${c.id}"><td>${c.name||''}</td><td>${c.floor||''}</td><td>${c.apt||''}</td><td>${st}</td><td>${fm(k.rem,c.cur)}</td></tr>`}).join('')}
-function open(c){cur=c?structuredClone(c):{name:'',floor:'',apt:'',phone:'',email:'',sqm:'',ppsqm:'',cur:'USD',down:'',term:24,start:new Date().toISOString().slice(0,7),day:5,sched:[]};cur.sched=cur.sched||[];detail()}
-const rowsHtml=()=>cur.sched.map((x,i)=>`<tr data-i="${i}"><td>${i+1}</td><td class="dt"></td><td><input type="number" step="any" data-s="plan" value="${x.plan}" ${i==cur.sched.length-1&&i>0?'disabled':''}></td><td><input type="number" step="any" data-s="paid" value="${x.paid}"></td><td><select data-s="pc">${CUR.map(c=>`<option ${c==x.pc?'selected':''}>${c}</option>`).join('')}</select></td><td><input type="number" step="any" data-s="rate" value="${x.rate}" class="rt"></td><td class="cv"></td></tr>`).join('');
-function detail(){go('detail');
+ const M={};clients.forEach(c=>{const m=M[kd(c)]??={},s0=c.status||'sold';m[s0]=(m[s0]||0)+1});
+ const S={},F={};let nf=0,nr=0,nb=0,nrc=0;
+ clients.forEach(c=>{if(isS(c)){const k=calc(c),s=S[c.cur]??={rec:0,rem:0,ov:0,n:0,late:0};s.rec+=k.rec;s.rem+=k.rem;s.ov+=k.ov;s.n++;if(k.ov>0)s.late++;if(k.rem>.005)nrc++}
+  else if(c.status=='barter')nb++;else{const f=F[c.cur]??={fn:0,fs:0,rn:0,rs:0};if(c.status=='free'){f.fn++;f.fs+=tot(c);nf++}else{f.rn++;f.rs+=tot(c);nr++}}});
+ const card=(h,rows)=>`<div class="card"><h3>${h}</h3>${rows.map(r=>`<div class="k"><span>${r[0]}</span><b class="${r[2]||''}">${r[1]}</b></div>`).join('')}</div>`;
+ const KS=['sold','free','res','barter'],cnt=(k,t)=>M[k]?.[t]||0,tc=t=>Object.keys(M).reduce((a,k)=>a+cnt(k,t),0),late=Object.values(S).reduce((a,x)=>a+x.late,0),tl=(n,l,t)=>`<div class="tile ${t||''}"><div class="n">${n}</div><div class="l">${l}</div></div>`;
+ let mc='',h=clients.length?`<div class="tiles">${tl(clients.length,'სულ ობიექტი')}${tl(tc('sold'),'გაყიდული','g')}${tl(tc('free'),'გასაყიდი','b')}${tl(tc('res'),'დაჯავშნილი','p')}${tl(tc('barter'),'ბარტერი','v')}${tl(late,'მოვალე კლიენტი (ვადაგადაცილებული)','r')}</div>
+<div class="card wrap"><h3>ობიექტები ტიპისა და სტატუსის მიხედვით</h3><table class="mx"><thead><tr><th></th>${KS.map(t=>`<th>${ST[t]}</th>`).join('')}<th>სულ</th></tr></thead><tbody>${Object.keys(KD).map(k=>`<tr><td>${KD[k]}</td>${KS.map(t=>`<td>${cnt(k,t)}</td>`).join('')}<td><b>${KS.reduce((a,t)=>a+cnt(k,t),0)}</b></td></tr>`).join('')}<tr class="tt"><td>ჯამი</td>${KS.map(t=>`<td>${tc(t)}</td>`).join('')}<td>${clients.length}</td></tr></tbody></table></div>`:'';
+ if(can('tot'))mc+=CUR.filter(c=>S[c]).map(c=>card(`${c} · ${S[c].n} კლიენტი`,[['სულ მიღებული',fm(S[c].rec,c),'grn'],['სულ მისაღები (დარჩენილი, ვადაგადაცილებულის ჩათვლით)',fm(S[c].rem,c)],['ვადაგადაცილებული',fm(S[c].ov,c),'red'],['მოვალე კლიენტი',S[c].late]])).join('');
+ if(can('fc'))mc+=CUR.filter(c=>F[c]).map(c=>card(`${c} · გასაყიდი და დაჯავშნილი ბინები`,[[`გასაყიდი (${F[c].fn} ბინა)`,fm(F[c].fs,c)],[`დაჯავშნილი (${F[c].rn} ბინა)`,fm(F[c].rs,c)],['სულ პოტენციური',fm(F[c].fs+F[c].rs,c),'grn']])).join('');
+ $('#ovn').textContent='('+Object.values(S).reduce((a,x)=>a+x.late,0)+')';$('#frn').textContent='('+nf+')';$('#rcn').textContent='('+nrc+')';$('#sums').innerHTML=(h+(mc?`<div class="cards">${mc}</div>`:''))||'<p class="mu">ჯერ კლიენტი არ არის</p>';
+ const q=$('#q').value.toLowerCase(),fl=$('#sf').value,nm=v=>{const n=parseFloat(v);return isNaN(n)?1e9:n},fk=c=>c.floor===''||c.floor==null?'—':String(c.floor),sk=c=>c.status||'sold';
+ const kf=$('#kf').value,vfv=$('#vf').value,ovo=$('#ovf').checked,L=clients.filter(c=>(fl=='all'||sk(c)==fl)&&(kf=='all'||kd(c)==kf)&&(vfv=='all'||c.view==vfv)&&(!ovo||(isS(c)&&calc(c).ov>0))&&(!$('#frf').checked||sk(c)=='free')&&(!$('#rcf').checked||(isS(c)&&calc(c).rem>.005))&&[c.name,c.apt,c.phone,c.floor].join(' ').toLowerCase().includes(q))
+  .sort((a,b)=>nm(a.floor)-nm(b.floor)||fk(a).localeCompare(fk(b),'ka',{numeric:true})||String(a.apt||'').localeCompare(String(b.apt||''),'ka',{numeric:true})||(a.name||'').localeCompare(b.name||'','ka'));
+ let out='',last=null;
+ L.forEach(c=>{const f=fk(c);
+  if(f!==last){last=f;const g=L.filter(x=>fk(x)==f),cn=t=>g.filter(x=>sk(x)==t).length;out+=`<tr class="fl"><td colspan="7"><b>${f=='—'?'სართული მითითებული არ არის':'სართული '+f}</b> · ${g.length} ბინა · გაყიდული ${cn('sold')} · გასაყიდი ${cn('free')} · დაჯავშნილი ${cn('res')} · ბარტერი ${cn('barter')}</td></tr>`}
+  const s1=isS(c),k=calc(c);
+  const name=s1?(c.name||''):((c.status=='res'||c.status=='barter')?(c.name||''):'<span class="mu">გასაყიდი ბინა</span>');
+  const st=!s1?`<span class="tg ${c.status=='res'?'r':c.status=='barter'?'b':'f'}">${ST[c.status]}</span>`:(k.ov>0?`<span class="red">● დაგვიანება${k.days?' '+k.days+' დღე':''} · ${fm(k.ov,c.cur)}</span>`:(k.total>0&&k.rem<=.005?'<span class="grn">გადახდილია</span>':'<span class="grn">რიგზეა</span>'));
+  out+=`<tr class="c" data-id="${c.id}"><td>${name}</td><td>${c.floor||''}</td><td>${c.apt||''}</td><td>${KD[kd(c)]}</td><td>${c.view?`<span class="vw ${c.view}">${VW[c.view]}</span>`:''}</td><td>${st}</td><td>${s1?fm(k.rem,c.cur):(c.status=='barter'?'<span class="mu">ბარტერი · 0</span>':'<span class="mu">'+fm(tot(c),c.cur)+' (ფასი)</span>')}</td></tr>`});
+ $('#tb').innerHTML=out}
+function applyRole(){$('#mw').classList.toggle('hidden',!auth.currentUser);document.querySelectorAll('.adm').forEach(e=>e.classList.toggle('hidden',!admin));document.querySelectorAll('.ex').forEach(e=>e.classList.toggle('hidden',!can('exp')));renderList()}
+const PERM=[['canSeeTotals','ჯამური თანხები'],['canSeeForecast','გასაყიდი/დაჯავშნილი ბინების თანხა'],['canExport','Excel-ის გადმოწერა'],['canDelete','კლიენტის წაშლა']];
+function usersView(){go('users');const me=(auth.currentUser?.email||'').toLowerCase(),L=UL.filter(u=>u.id!=me);
+ $('#users').innerHTML=`<div class="bar"><button class="g" id="ub">← სიაში</button></div><div class="card wrap"><h3>მომხმარებლები და უფლებები</h3><table><thead><tr><th>ელფოსტა</th>${PERM.map(p=>`<th>${p[1]}</th>`).join('')}</tr></thead><tbody><tr><td>${me} <span class="tg r">ადმინი</span></td>${PERM.map(()=>'<td>✓</td>').join('')}</tr>${L.map(u=>`<tr><td>${u.id}</td>${PERM.map(p=>`<td><input type="checkbox" data-u="${u.id}" data-p="${p[0]}" ${u[p[0]]?'checked':''} style="width:auto"></td>`).join('')}</tr>`).join('')}</tbody></table>
+<div class="bar" style="margin-top:12px"><input id="ue" type="email" placeholder="მენეჯერის ელფოსტა"><button id="ua">დამატება</button></div><p class="mu">მენეჯერი სიაში თვითონაც გამოჩნდება პირველი შესვლისას. თუ ვინმე ჯერ არ შესულა, დაამატე ელფოსტით და უფლებებს წინასწარ მიანიჭებ. ცარიელი უჯრა ნიშნავს, რომ უფლება არ აქვს.</p></div>`}
+let MV={},MS=null;const MN=['იანვარი','თებერვალი','მარტი','აპრილი','მაისი','ივნისი','ივლისი','აგვისტო','სექტემბერი','ოქტომბერი','ნოემბერი','დეკემბერი'];
+function monthsDetail(cc,k,sc=true){MS={cc,k};const r=MV[cc]?.[k];if(!r)return;const all=$('#mall')?.checked??false,T=today(),past=k<T.getFullYear()*12+T.getMonth();
+ const L=r.l.map(x=>({...x,dn:x.pl-x.pd})).filter(x=>all||x.dn>.005).sort((a,b)=>b.dn-a.dn),sm=f=>L.reduce((a,x)=>a+f(x),0);
+ $('#mdet').innerHTML=`<div class="card wrap"><h3>${MN[k%12]} ${Math.floor(k/12)} · ${cc}: ვის რამდენი აქვს გადასახდელი</h3><label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" id="mall" ${all?'checked':''} style="width:auto"> აჩვენე ისინიც, ვინც სრულად გადაიხადა</label><table><thead><tr><th>კლიენტი</th><th>ბინა</th><th>გეგმა</th><th>გადახდილი</th><th>დარჩენილი</th><th>გადახდის თარიღი</th></tr></thead><tbody>${L.map(x=>`<tr class="c" data-id="${x.c.id}"><td>${x.c.name||''}</td><td>${x.c.apt||''}</td><td>${fm(x.pl,cc)}</td><td>${fm(x.pd,cc)}</td><td class="${x.dn>.005?(past?'red':''):'grn'}">${x.dn>.005?fm(x.dn,cc):'გადახდილია'}</td><td>${x.x.pdate?dd(new Date(x.x.pdate+'T00:00:00')):'—'}</td></tr>`).join('')||'<tr><td colspan="6" class="mu">ყველამ გადაიხადა</td></tr>'}<tr class="tt"><td><b>ჯამი (${L.length} კლიენტი)</b></td><td></td><td><b>${fm(sm(x=>x.pl),cc)}</b></td><td><b>${fm(sm(x=>x.pd),cc)}</b></td><td><b>${fm(sm(x=>Math.max(0,x.dn)),cc)}</b></td><td></td></tr></tbody></table></div>`;
+ if(sc)$('#mdet').scrollIntoView?.({behavior:'smooth',block:'start'})}
+function monthsView(yr){if(!admin)return;go('months');const T=today(),cm=T.getFullYear()*12+T.getMonth(),M={},yrs=new Set();
+ clients.filter(isS).forEach(c=>(c.sched||[]).forEach((x,i)=>{const d=due(c,i);if(!d)return;const pl=+x.plan||0,pd=conv(x.paid,x.pc,c.cur,x.rate);if(!pl&&!pd)return;yrs.add(d.getFullYear());const a=((M[c.cur]??={})[d.getFullYear()*12+d.getMonth()]??={pl:0,pd:0,l:[]});a.pl+=pl;a.pd+=pd;a.l.push({c,pl,pd,x})}));
+ MV=M;const Y=[...yrs].sort(),y0=yr=='all'?'all':(yr?+yr:(Y.includes(T.getFullYear())?T.getFullYear():Y[0]));
+ const blocks=CUR.filter(c=>M[c]).map(c=>{const ks=Object.keys(M[c]).map(Number).filter(k=>y0=='all'||Math.floor(k/12)==y0).sort((a,b)=>a-b);
+  const mx=Math.max(1,...ks.map(k=>Math.max(M[c][k].pl,M[c][k].pd)));let tp=0,td=0;
+  const rows=ks.map(k=>{const r=M[c][k],df=r.pl-r.pd;tp+=r.pl;td+=r.pd;const cl=k==cm?'cm':k>cm?'fu':'';
+   return `<tr class="mr ${cl}" data-cc="${c}" data-k="${k}"><td>${MN[k%12]} ${Math.floor(k/12)}</td><td>${fm(r.pl,c)}</td><td>${fm(r.pd,c)}</td><td class="${k<cm&&df>.005?'red':''}">${fm(df,c)}</td><td><div class="bar2"><i style="width:${r.pl/mx*100}%"></i><b style="width:${Math.min(r.pd,mx)/mx*100}%"></b></div></td></tr>`}).join('');
+  return `<div class="card wrap"><h3>${c}: თვიური გადასახდელები</h3><table><thead><tr><th>თვე</th><th>გეგმა (უნდა შემოვიდეს)</th><th>მიღებული</th><th>სხვაობა</th><th>გრაფიკი</th></tr></thead><tbody>${rows||'<tr><td colspan="5" class="mu">ამ წელს გადახდები არ არის</td></tr>'}<tr class="tt"><td><b>ჯამი</b></td><td><b>${fm(tp,c)}</b></td><td><b class="grn">${fm(td,c)}</b></td><td><b>${fm(tp-td,c)}</b></td><td></td></tr></tbody></table></div>`}).join('');
+ $('#months').innerHTML=`<div class="bar"><button class="g" id="mb">← სიაში</button><select id="my" style="width:auto">${Y.map(y=>`<option ${y==y0?'selected':''}>${y}</option>`).join('')}<option value="all" ${y0=='all'?'selected':''}>ყველა წელი</option></select></div><div id="mdet"></div>${blocks||'<p class="mu">გადახდების გრაფიკები ჯერ არ არის</p>'}<p class="mu">გეგმა ნიშნავს ყველა კლიენტის გრაფიკში ამ თვეზე გაწერილ გადასახდელს, მიღებული კი ამ თვის გადასახდელზე რეალურად შემოტანილ თანხას (ხელშეკრულების ვალუტაში). პირველადი შენატანი და ბარტერი, გასაყიდი და დაჯავშნილი ბინები აქ არ შედის. ცისფერი სტრიქონი მიმდინარე თვეა. დააჭირე თვის სტრიქონს, რომ ნახო, რომელ კლიენტს რამდენი აქვს გადასახდელი.</p>`}
+let CS={mode:'in',sqm:'',pp:'',down:'',term:24,rate:'',start:new Date().toISOString().slice(0,7),cur:'USD',pl:null};
+const ctot=()=>r2((+CS.sqm||0)*(+CS.pp||0)),cn=()=>Math.max(1,Math.round(+CS.term)||1),cP=()=>r2(ctot()-(+CS.down||0));
+const mon=i=>{const [y,m]=(CS.start||'').split('-').map(Number);if(!y)return'';const d=new Date(y,m-1+i,1);return MN[d.getMonth()]+' '+d.getFullYear()};
+function loan(P,n,ar){const r=ar/1200,pay=r?P*r/(1-Math.pow(1+r,-n)):P/n,o=[];let b=P;for(let i=0;i<n;i++){const it=r2(b*r),pm=i<n-1?r2(pay):r2(b+it),pr=r2(pm-it);b=r2(b-pr);o.push({pm,pr,it,b})}return o}
+function calcView(){go('calc');const g=(k,l,t='number')=>`<div><label>${l}</label><input data-c="${k}" type="${t}" ${t=='number'?'step="any"':''} value="${CS[k]}"></div>`,sl=(k,l,o)=>`<div><label>${l}</label><select data-c="${k}">${o.map(([v,t])=>`<option value="${v}" ${CS[k]==v?'selected':''}>${t}</option>`).join('')}</select></div>`;
+ $('#calc').innerHTML=`<div class="bar"><button class="g" id="cb">← სიაში</button><button class="g" id="cx">Excel-ში გადმოწერა</button></div><div class="card"><h3>სატესტო გრაფიკი (არ ინახება ბაზაში)</h3><div class="grid">${sl('mode','განვადების ტიპი',[['in','შიდა განვადება'],['bank','ბანკის განვადება']])}${sl('cur','ვალუტა',CUR.map(c=>[c,c]))}${g('sqm','ბინის კვმ')}${g('pp','ფასი 1 კვმ-ზე')}${g('down','პირველადი შენატანი')}${g('term','ვადა (თვე)')}${g('start','პირველი გადახდის თვე','month')}<div id="rw">${g('rate','წლიური პროცენტი (%)')}</div></div></div><div id="csum"></div><div id="ctab"></div>`;calcTab()}
+function calcTab(){const n=cn(),P=cP(),c=CS.cur;$('#rw').classList.toggle('hidden',CS.mode!='bank');
+ if(CS.mode=='in'){if(!CS.pl||CS.pl.length!=n){const b=Math.floor(P/n*100)/100;CS.pl=Array.from({length:n},(_,i)=>i<n-1?b:r2(P-b*(n-1)))}
+  $('#ctab').innerHTML=`<div class="card wrap"><table><thead><tr><th>#</th><th>თვე</th><th>გადასახდელი (${c})</th></tr></thead><tbody>${CS.pl.map((v,i)=>`<tr><td>${i+1}</td><td>${mon(i)}</td><td><input type="number" step="any" data-cp="${i}" value="${v}" style="max-width:180px" ${i==n-1&&n>1?'disabled':''}></td></tr>`).join('')}</tbody></table><p class="mu">ჩაწერე პირველი თვის თანხა (მაგალითად 1500) და ყველა შუა თვე იმავე თანხით შეივსება, ბოლო თვე კი დანაკლისს გადაითვლის.</p></div>`}
+ else{$('#ctab').innerHTML=`<div class="card wrap"><table><thead><tr><th>#</th><th>თვე</th><th>გადასახდელი</th><th>ძირი</th><th>პროცენტი</th><th>ნაშთი</th></tr></thead><tbody>${loan(P,n,+CS.rate||0).map((x,i)=>`<tr><td>${i+1}</td><td>${mon(i)}</td><td>${fm(x.pm,c)}</td><td>${fm(x.pr,c)}</td><td>${fm(x.it,c)}</td><td>${fm(x.b,c)}</td></tr>`).join('')}</tbody></table></div>`}
+ calcSum()}
+function calcSum(){const T=ctot(),d=+CS.down||0,P=cP(),n=cn(),c=CS.cur,tl=(a,b,t)=>`<div class="tile ${t||''}"><div class="n" style="font-size:24px">${a}</div><div class="l">${b}</div></div>`;
+ let h=tl(fm(T,c),'ჯამური ღირებულება')+tl(fm(d,c),'პირველადი შენატანი','g')+tl(fm(P,c),CS.mode=='in'?'დარჩენილი გადასახდელი':'სესხის თანხა','b'),w='';
+ if(CS.mode=='in'&&CS.pl){const l=CS.pl[CS.pl.length-1];h+=tl(fm(CS.pl[0],c),'პირველი თვის გადასახდელი','p')+tl(fm(l,c),'ბოლო თვის გადასახდელი',l<-.005?'r':'v');if(l<-.005)w='<p class="red">ბოლო თვის გადასახდელი უარყოფითია: თვიური თანხა ზედმეტად დიდია.</p>'}
+ else if(CS.mode=='bank'){const L=loan(P,n,+CS.rate||0),sp=L.reduce((a,x)=>a+x.pm,0);h+=tl(fm(L[0].pm,c),'თვიური გადასახდელი','p')+tl(fm(sp,c),'სულ გადასახდელი სესხზე','v')+tl(fm(sp-P,c),'ჯამური პროცენტი','r')}
+ $('#csum').innerHTML=`<div class="tiles">${h}</div>${w}`}
+function calcXls(){const n=cn(),P=cP();let A;
+ if(CS.mode=='in'&&CS.pl)A=[['#','თვე','გადასახდელი']].concat(CS.pl.map((v,i)=>[i+1,mon(i),v]));
+ else A=[['#','თვე','გადასახდელი','ძირი','პროცენტი','ნაშთი']].concat(loan(P,n,+CS.rate||0).map((x,i)=>[i+1,mon(i),x.pm,x.pr,x.it,x.b]));
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(A),'გრაფიკი');XLSX.writeFile(wb,'satesto_grafiki.xlsx')}
+function openContract(){const c=cur,k=calc(c);
+ if(c.cur!='USD'){alert('ხელშეკრულების გენერატორი მხოლოდ აშშ დოლარის ხელშეკრულებებისთვისაა. ამ ჩანაწერის ვალუტაა '+c.cur+'.');return}
+ const p={buyer_name:c.name||'',buyer_phone:c.phone||'',buyer_email:c.email||'',floor:c.floor||'',apt:c.apt||'',area:c.sqm||'',price_sqm:c.ppsqm||''};
+ if(k.down>0){p.initmode='usd';p.init=k.down}
+ if(c.sched&&c.sched.length){p.months=c.sched.length;p.monthly=c.sched[0].plan}
+ if(c.day)p.payday=c.day;if(c.ini&&c.ini.pdate)p.pay1=c.ini.pdate;
+ window.open(CONTRACT_URL+'#fill='+encodeURIComponent(JSON.stringify(p)),'_blank')}
+function open(c){cur=c?structuredClone(c):{status:'sold',kind:'apt',ini:{paid:'',pc:'GEL',rate:'',pdate:''},name:'',floor:'',apt:'',phone:'',email:'',sqm:'',ppsqm:'',cur:'USD',down:'',term:24,start:new Date().toISOString().slice(0,7),day:5,sched:[]};cur.sched=cur.sched||[];cur.ini??={paid:cur.down||'',pc:cur.cur||'USD',rate:'',pdate:''};detail()}
+const rowsHtml=()=>cur.sched.map((x,i)=>`<tr data-i="${i}"><td data-l="#">${i+1}</td><td class="dt" data-l="თარიღი"></td><td data-l="გეგმა"><input type="number" step="any" data-s="plan" value="${x.plan}" ${i==cur.sched.length-1&&i>0?'disabled':''}></td><td data-l="გადახდილი"><input type="number" step="any" data-s="paid" value="${x.paid}"></td><td data-l="გადახდის თარიღი"><input type="date" data-s="pdate" value="${x.pdate||''}"></td><td data-l="ვალუტა"><select data-s="pc">${CUR.map(c=>`<option ${c==x.pc?'selected':''}>${c}</option>`).join('')}</select></td><td data-l="კურსი"><input type="number" step="any" data-s="rate" value="${x.rate}" class="rt"></td><td class="cv" data-l="ხელშ. ვალუტაში"></td><td class="sx" data-l="სტატუსი"></td></tr>`).join('');
+const syncDown=()=>{cur.down=r2(conv(cur.ini.paid,cur.ini.pc,cur.cur,cur.ini.rate))};
+const iniHtml=()=>'<tr class="ok"></tr>';
+function detail(){go('detail');cur.ini??={paid:cur.down||'',pc:cur.cur||'USD',rate:'',pdate:''};const S1=(cur.status||'sold')=='sold';
  const f=(k,l,t='text')=>`<div><label>${l}</label><input data-k="${k}" type="${t}" ${t=='number'?'step="any"':''} value="${cur[k]??''}"></div>`;
- $('#detail').innerHTML=`<div class="bar"><button class="g" id="back">← სიაში</button><button id="save">შენახვა</button>${cur.id?'<button class="d" id="del">წაშლა</button>':''}</div>
-<div class="card"><div class="grid">${f('name','სახელი გვარი')}${f('floor','სართული')}${f('apt','ბინის ნომერი')}${f('phone','ტელეფონი','tel')}${f('email','ელფოსტა','email')}${f('sqm','კვმ','number')}${f('ppsqm','ფასი 1 კვმ-ზე','number')}<div><label>ხელშეკრულების ვალუტა</label><select data-k="cur">${CUR.map(c=>`<option ${c==cur.cur?'selected':''}>${c}</option>`).join('')}</select></div>${f('down','პირველადი შენატანი','number')}${f('term','ვადა (თვე)','number')}${f('start','პირველი გადახდის თვე','month')}${f('day','გადახდის დღე (1-31)','number')}</div>
-<p><button class="g" id="gen">გრაფიკის გენერირება</button> <span class="mu">ჯამური ღირებულება: <b id="tot"></b></span></p></div>
-<div class="card" id="sum"></div>
-<div class="card wrap"><table><thead><tr><th>#</th><th>თარიღი</th><th>გეგმა</th><th>გადახდილი</th><th>ვალუტა</th><th>კურსი</th><th>ხელშ. ვალუტაში</th></tr></thead><tbody id="rows">${rowsHtml()}</tbody></table></div>
-<p class="mu">${cur.updatedBy?`ბოლოს შეცვალა: ${cur.updatedBy}, ${dd(new Date(cur.updatedAt))} ${p2(new Date(cur.updatedAt).getHours())}:${p2(new Date(cur.updatedAt).getMinutes())}`:''}</p>`;upd()}
-function upd(){const k=calc(cur),c=cur.cur;$('#tot').textContent=fm(k.total,c);
- $('#sum').innerHTML=`<div class="grid"><div><label>პირველადი შენატანი</label>${fm(k.down,c)}</div><div><label>სულ მიღებული</label><b class="grn">${fm(k.rec,c)}</b></div><div><label>დარჩენილი გადასახდელი</label><b>${fm(k.rem,c)}</b></div><div><label>ვადაგადაცილებული</label><b class="${k.ov>0?'red':''}">${fm(k.ov,c)}${k.days?` (${k.days} დღე)`:''}</b></div></div>${cur.sched.length&&Math.abs(k.sum-(k.total-k.down))>.01?`<p class="red">გრაფიკის ჯამი (${fm(k.sum,c)}) არ ემთხვევა ნაშთს (${fm(k.total-k.down,c)}). დააჭირე „გრაფიკის გენერირებას“.</p>`:''}`;
- document.querySelectorAll('#rows tr').forEach((tr,i)=>{const x=cur.sched[i],r=k.rows[i],rt=tr.querySelector('.rt');tr.className=r.st;tr.querySelector('.dt').textContent=r.d?dd(r.d):'—';
-  if(i==cur.sched.length-1&&i>0)tr.querySelector('[data-s=plan]').value=x.plan;
-  rt.placeholder=rl(x.pc,c);rt.disabled=x.pc==c;tr.querySelector('.cv').textContent=x.paid!==''?fm(r.p,c):''})}
-function gen(){const n=Math.max(1,Math.round(+cur.term)||0),t=r2(tot(cur)-(+cur.down||0)),b=Math.floor(t/n*100)/100,o=cur.sched;
- cur.sched=Array.from({length:n},(_,i)=>({plan:i<n-1?b:r2(t-b*(n-1)),paid:o[i]?.paid??'',pc:o[i]?.pc||cur.cur,rate:o[i]?.rate??''}));$('#rows').innerHTML=rowsHtml();upd()}
+ $('#detail').innerHTML=`<div class="bar"><button class="g" id="back">← სიაში</button><button id="save">შენახვა</button>${(cur.status||'sold')!='barter'?'<button class="g" id="ctr" style="border-color:#8a5bb0;color:#8a5bb0">ხელშეკრულების გენერირება</button>':''}${cur.id&&can('del')?'<button class="d" id="del">წაშლა</button>':''}</div>
+<div class="card"><div class="grid"><div><label>სტატუსი</label><select data-k="status">${[['sold','გაყიდული'],['free','გასაყიდი'],['res','დაჯავშნილი'],['barter','ბარტერი']].map(([v,l])=>`<option value="${v}" ${(cur.status||'sold')==v?'selected':''}>${l}</option>`).join('')}</select></div><div><label>ტიპი</label><select data-k="kind">${Object.entries(KD).map(([v,l])=>`<option value="${v}" ${kd(cur)==v?'selected':''}>${l}</option>`).join('')}</select></div><div><label>ხედი</label><select data-k="view"><option value="">—</option>${Object.entries(VW).map(([v,l])=>`<option value="${v}" ${cur.view==v?'selected':''}>${l}</option>`).join('')}</select></div>${f('name','სახელი გვარი')}${f('floor','სართული')}${f('apt',{apt:'ბინის ნომერი',park:'პარკინგის ნომერი',com:'კომერციული ფართის ნომერი'}[kd(cur)])}${f('phone','ტელეფონი','tel')}${f('email','ელფოსტა','email')}${f('sqm','კვმ','number')}${cur.status=='barter'?f('ppsqm','ფასი 1 კვმ-ზე (ბარტერი: 0)','number').replace('<input','<input disabled'):f('ppsqm','ფასი 1 კვმ-ზე','number')}<div><label>ხელშეკრულების ვალუტა</label><select data-k="cur">${CUR.map(c=>`<option ${c==cur.cur?'selected':''}>${c}</option>`).join('')}</select></div>${S1?`<div><label>პირველადი შენატანი (თანხა)</label><input data-ia="paid" type="number" step="any" value="${cur.ini.paid}"></div><div><label>ვალუტა</label><select data-ia="pc">${CUR.map(c=>`<option ${c==cur.ini.pc?'selected':''}>${c}</option>`).join('')}</select></div><div><label>გადახდის თარიღი</label><input data-ia="pdate" type="date" value="${cur.ini.pdate||''}"></div><div><label>კურსი (ავტომატურად)</label><input data-ia="rate" type="number" step="any" value="${cur.ini.rate}"></div><div><label>ხელშეკრულების ვალუტაში</label><b id="dcv"></b></div>${f('dpct','ან პირველადი შენატანი (% ღირებულებიდან)','number')}${f('term','ვადა (თვე)','number')}${f('start','პირველი გადახდის თვე','month')}${f('day','გადახდის დღე (1-31)','number')}`:''}${f('note','შენიშვნა')}</div>
+<p>${S1?'<button class="g" id="gen">გრაფიკის გენერირება</button> ':''}<span class="mu">ჯამური ღირებულება: <b id="tot"></b></span></p>${S1?'<p class="mu" style="margin:0">ვადის შეცვლისას გრაფიკი თავისით გადაითვლება: გასული და გადახდებიანი თვეები უცვლელი რჩება, დარჩენილი თანხა კი მომავალ თვეებზე თანაბრად ნაწილდება.</p>':''}</div>
+${S1?`<div class="card" id="sum"></div>
+<div class="card wrap"><table id="st"><thead><tr><th>#</th><th>თარიღი</th><th>გეგმა</th><th>გადახდილი</th><th>გადახდის თარიღი</th><th>ვალუტა</th><th>კურსი (ეროვნული ბანკი)</th><th>ხელშ. ვალუტაში</th><th>სტატუსი</th></tr></thead><tbody id="irow">${iniHtml()}</tbody><tbody id="rows">${rowsHtml()}</tbody></table></div>
+<p class="red" id="rmsg"></p><p class="mu">პირველი თვის გეგმაში თანხის ჩაწერისას ყველა შუა თვე იგივე თანხით შეივსება, ბოლო თვე კი დანაკლისს ავტომატურად გადაითვლის.</p><p class="mu">მწვანე: დროულად გადახდილი · ნარინჯისფერი: გვიან გადაიხადა · ყვითელი: თანხა დააკლო · წითელი: ვადაგადაცილებული · ნაცრისფერი: ჯერ არ დამდგარა</p>`:''}<p class="mu">${cur.updatedBy?`ბოლოს შეცვალა: ${cur.updatedBy}, ${dd(new Date(cur.updatedAt))} ${p2(new Date(cur.updatedAt).getHours())}:${p2(new Date(cur.updatedAt).getMinutes())}`:''}</p>`;upd()}
+function upd(){const k=calc(cur),c=cur.cur;$('#tot').textContent=fm(k.total,c);if(!$('#sum'))return;
+ const x0=cur.ini,ir=document.querySelector('#irow tr'),ir2=document.querySelector('[data-ia=rate]');
+ if(ir2){ir2.placeholder=rl(x0.pc,c);ir2.disabled=x0.pc==c;if(document.activeElement!==ir2)ir2.value=x0.rate??''}
+ const dc=document.getElementById('dcv');if(dc)dc.textContent=fm(k.down,c);
+ if(ir){const has=x0.paid!==''&&x0.paid!=null;ir.className=k.down>0?'ok':'wait';ir.innerHTML=`<td colspan="2"><b>პირველადი შენატანი</b></td><td data-l="გეგმა">${fm(k.down,c)}</td><td data-l="გადახდილი">${has?fm(x0.paid,x0.pc):''}</td><td data-l="გადახდის თარიღი">${x0.pdate?dd(new Date(x0.pdate+'T00:00:00')):'—'}</td><td data-l="ვალუტა">${x0.pc}</td><td data-l="კურსი">${x0.pc==c?'':(x0.rate||'')}</td><td data-l="ხელშ. ვალუტაში">${has?fm(k.down,c):''}</td><td data-l="სტატუსი">${k.down>0?'გადახდილია':'ჯერ არ არის გადახდილი'}</td>`}
+ $('#sum').innerHTML=`<div class="grid"><div><label>პირველადი შენატანი (მიღებული)</label>${fm(k.down,c)}</div><div><label>სულ მიღებული</label><b class="grn">${fm(k.rec,c)}</b></div><div><label>დარჩენილი გადასახდელი</label><b>${fm(k.rem,c)}</b></div><div><label>ვადაგადაცილებული</label><b class="${k.ov>0?'red':''}">${fm(k.ov,c)}${k.days?` (${k.days} დღე)`:''}</b></div></div>${cur.sched.length&&Math.abs(k.sum-(k.total-k.down))>.01?`<p class="red">გრაფიკის ჯამი (${fm(k.sum,c)}) არ ემთხვევა ნაშთს (${fm(k.total-k.down,c)}). დააჭირე „გრაფიკის გენერირებას“.</p>`:''}${cur.sched.length>1&&cur.sched[cur.sched.length-1].plan<-.005?'<p class="red">ბოლო თვის გადახდა უარყოფითია: თვიური თანხა ზედმეტად დიდია.</p>':''}`;
+ document.querySelectorAll('#rows tr').forEach((tr,i)=>{const x=cur.sched[i],r=k.rows[i],rt=tr.querySelector('.rt');tr.className=r.st;tr.querySelector('.sx').textContent=r.tx;tr.querySelector('.dt').textContent=r.d?dd(r.d):'—';
+  const pi=tr.querySelector('[data-s=plan]');if(document.activeElement!==pi)pi.value=x.plan;
+  rt.placeholder=rl(x.pc,c);rt.disabled=x.pc==c;if(document.activeElement!==rt)rt.value=x.rate??'';tr.querySelector('.cv').textContent=x.paid!==''?fm(r.p,c):''})}
+const RC={},r4=n=>Math.round(n*1e4)/1e4;
+const nbg=(code,d)=>RC[code+d]??=fetch(`https://nbg.gov.ge/gw/api/ct/monetarypolicy/currencies/en/json/?currencies=${code}&date=${d}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{const c=j[0].currencies[0];return c.rate/(c.quantity||1)});
+async function autoRate(i){const S=cur.sched,x=i=='ini'?cur.ini:S[i],c=cur.cur,m=document.getElementById('rmsg');
+ if(x.pc==c){x.rate='';if(i=='ini'){syncDown();fixLast()}upd();return}
+ if(!x.pdate||x.pdate>new Date().toISOString().slice(0,10))return;
+ try{const g=code=>code=='GEL'?Promise.resolve(1):nbg(code,x.pdate);const [a,b]=await Promise.all([g(x.pc),g(c)]);
+  if(!cur||cur.sched!==S||(i=='ini'?cur.ini:S[i])!==x)return;
+  x.rate=r4(x.pc=='GEL'?b:c=='GEL'?a:a/b);if(i=='ini'){syncDown();fixLast()}if(m)m.textContent='';upd()}
+ catch(e){delete RC[x.pc+x.pdate];delete RC[c+x.pdate];if(m)m.textContent='კურსი ეროვნული ბანკიდან ვერ ჩაიტვირთა, ჩაწერე ხელით.'}}
+function rebuild(n){const o=cur.sched||[],T=today();let L=-1;
+ o.forEach((x,i)=>{const d=due(cur,i);if((x.paid!==''&&x.paid!=null)||(d&&d<=T))L=i});
+ if(o.length&&n<L+1){n=L+1;cur.term=n;alert(`ვადა ვერ იქნება ${n} თვეზე ნაკლები, რადგან პირველი ${n} თვე უკვე გასულია ან მასში გადახდებია შეყვანილი.`)}
+ const keep=o.slice(0,L+1),hist=keep.reduce((a,x)=>a+(+x.plan||0),0),nf=n-keep.length,rest=r2(tot(cur)-(+cur.down||0)-hist),b=nf>0?Math.floor(rest/nf*100)/100:0;
+ cur.sched=[...keep,...Array.from({length:Math.max(0,nf)},(_,j)=>{const old=o[L+1+j];return{plan:j<nf-1?b:r2(rest-b*(nf-1)),paid:old?.paid??'',pc:old?.pc||cur.cur,rate:old?.rate??'',pdate:old?.pdate??''}})]}
+function gen(){rebuild(Math.max(1,Math.round(+cur.term)||1));$('#rows').innerHTML=rowsHtml();upd();const t=document.querySelector('[data-k=term]');if(t)t.value=cur.term}
 function fixLast(){const s=cur.sched,n=s.length;if(n>1)s[n-1].plan=r2(tot(cur)-(+cur.down||0)-s.slice(0,n-1).reduce((a,x)=>a+(+x.plan||0),0))}
 document.addEventListener('input',e=>{const t=e.target,k=t.dataset.k,s=t.dataset.s;if(!cur||$('#detail').classList.contains('hidden'))return;
- if(k){cur[k]=t.type=='number'?(t.value===''?'':+t.value):t.value;if(['sqm','ppsqm','down'].includes(k))fixLast();upd()}
- else if(s){const i=+t.closest('tr').dataset.i;cur.sched[i][s]=s=='pc'?t.value:(t.value===''?'':+t.value);if(s=='plan')fixLast();upd()}});
+ if(k){cur[k]=t.type=='number'?(t.value===''?'':+t.value):t.value;if(k=='status'||k=='kind'){if(k=='status'&&cur.status=='barter'){cur.ppsqm=0;cur.total=0}detail();return}const pcnt=()=>{const x=cur.ini,q=a=>document.querySelector('[data-ia='+a+']');x.paid=r2(tot(cur)*cur.dpct/100);x.pc=cur.cur;x.rate='';q('paid').value=x.paid;q('pc').value=x.pc;q('rate').value='';syncDown()};
+  if(k=='cur')syncDown();
+  else if(k=='dpct'&&cur.dpct!=='')pcnt();
+  else if(['sqm','ppsqm'].includes(k)&&cur.dpct!==''&&cur.dpct!=null)pcnt();
+  if(['sqm','ppsqm','dpct','cur'].includes(k))fixLast();upd()}
+ else if(t.dataset.ia){const a=t.dataset.ia;cur.ini[a]=(a=='pc'||a=='pdate')?t.value:(t.value===''?'':+t.value);
+  if(a=='paid'||a=='pc'){cur.dpct='';const dp=document.querySelector('[data-k=dpct]');if(dp)dp.value=''}
+  syncDown();fixLast();upd();if(a=='pdate'||a=='pc'||(a=='paid'&&cur.ini.rate===''))autoRate('ini')}
+ else if(s){const ri=t.closest('tr').dataset.i,i=ri=='ini'?'ini':+ri,xx=i=='ini'?cur.ini:cur.sched[i];xx[s]=(s=='pc'||s=='pdate')?t.value:(t.value===''?'':+t.value);if(s=='plan'){if(i==0&&cur.sched.length>2){const v=+cur.sched[0].plan||0;for(let j=1;j<cur.sched.length-1;j++)cur.sched[j].plan=v}fixLast()}upd();if(s=='pdate'||s=='pc'||(s=='paid'&&xx.rate===''))autoRate(i)}});
 document.addEventListener('click',async e=>{const t=e.target,id=t.id,tr=t.closest('tr.c');
- if(tr){open(clients.find(c=>c.id==tr.dataset.id))}
+ if(id=='mn')$('#mm').classList.toggle('hidden');else $('#mm').classList.add('hidden');
+ if(id=='imp'&&admin)$('#fi').click();
+ else if(id=='usr'&&admin)usersView();else if(id=='mo'&&admin)monthsView();else if(t.closest('tr.mr')&&admin){const r=t.closest('tr.mr');monthsDetail(r.dataset.cc,+r.dataset.k)}else if(id=='mb'||id=='cb')go('list');else if(id=='ctr')openContract();else if(id=='cs')calcView();else if(id=='cx')calcXls();
+ else if(id=='ua'&&admin){const em=$('#ue').value.trim().toLowerCase();if(!em.includes('@'))return;setDoc(doc(db,'users',em),{email:em},{merge:true}).catch(x=>alert('შეცდომა: '+x.message))}
+ else if(id=='pk'&&admin){const L=clients.filter(c=>!c.kind&&/ავტო|პარკ|park/i.test(String(c.apt||'')));
+  if(!L.length){alert('ასეთი ჩანაწერი არ მოიძებნა');return}
+  if(!confirm(`${L.length} ჩანაწერის ნომერში წერია «ავტო» ან «პარკ». მოვნიშნო პარკინგად? მაგალითად: `+L.slice(0,5).map(c=>c.apt).join(', ')))return;
+  try{for(let i=0;i<L.length;i+=400){const b=writeBatch(db);L.slice(i,i+400).forEach(c=>b.update(doc(db,'clients',c.id),{kind:'park'}));await b.commit()}alert('მზადაა')}catch(x){alert('შეცდომა: '+x.message)}}
+ else if(id=='flr'&&admin){const L=clients.filter(c=>(c.floor===''||c.floor==null)&&/^\d{3,4}$/.test(String(c.apt||'').trim()));
+  if(!L.length){alert('ბინის ნომრით შესავსები სართული არ მოიძებნა');return}
+  if(!confirm(`${L.length} ბინას სართული არ აქვს. ავიღო სართული ბინის ნომრიდან (ბოლო 2 ციფრი ბინის ნომერია)? მაგალითად: `+L.slice(0,5).map(c=>`${c.apt} → ${String(c.apt).trim().slice(0,-2)}`).join(', ')))return;
+  try{for(let i=0;i<L.length;i+=400){const b=writeBatch(db);L.slice(i,i+400).forEach(c=>b.update(doc(db,'clients',c.id),{floor:String(c.apt).trim().slice(0,-2)}));await b.commit()}alert('მზადაა')}catch(x){alert('შეცდომა: '+x.message)}}else if(id=='ub')go('list');
+ else if(id=='clr'&&admin){if(!clients.length){alert('ბაზა უკვე ცარიელია');return}
+  if(!confirm(`ყველა ${clients.length} კლიენტი სამუდამოდ წაიშლება. გავაგრძელო?`))return;
+  if(prompt('დასადასტურებლად ჩაწერე სიტყვა: წაშლა')!=='წაშლა'){alert('გაუქმდა, არაფერი წაშლილა');return}
+  try{const L=[...clients];for(let i=0;i<L.length;i+=400){const b=writeBatch(db);L.slice(i,i+400).forEach(c=>b.delete(doc(db,'clients',c.id)));await b.commit()}alert('ბაზა გასუფთავდა')}catch(x){alert('შეცდომა: '+x.message)}}
+ else if(tr){open(clients.find(c=>c.id==tr.dataset.id))}
  else if(id=='new')open();else if(id=='back'){cur=null;go('list')}else if(id=='gen')gen();else if(id=='out')signOut(auth);
- else if(id=='save'){if(!(cur.name||'').trim()){alert('ჩაწერე სახელი გვარი');return}
+ else if(id=='save'){const stt=cur.status||'sold';if(stt=='free'?!String(cur.apt||'').trim():!(cur.name||'').trim()){alert(stt=='free'?'ჩაწერე ბინის ნომერი':'ჩაწერე სახელი გვარი');return}
   const cid=cur.id||doc(collection(db,'clients')).id,{id:_,...d}=cur;
   try{await setDoc(doc(db,'clients',cid),{...d,total:tot(cur),updatedBy:auth.currentUser.email,updatedAt:Date.now()});cur=null;go('list')}catch(x){alert('ვერ შეინახა: '+x.message)}}
- else if(id=='del'&&confirm('ნამდვილად წავშალო ეს კლიენტი?')){try{await deleteDoc(doc(db,'clients',cur.id));cur=null;go('list')}catch(x){alert('ვერ წაიშალა: '+x.message)}}
- else if(id=='exp'){const A=[],B=[];clients.forEach(c=>{const k=calc(c);A.push({'სახელი გვარი':c.name,'სართული':c.floor,'ბინა':c.apt,'ტელეფონი':c.phone,'ელფოსტა':c.email,'კვმ':c.sqm,'ფასი კვმ':c.ppsqm,'ვალუტა':c.cur,'ჯამი':k.total,'პირველადი შენატანი':k.down,'სულ მიღებული':k.rec,'დარჩენილი':k.rem,'ვადაგადაცილებული':k.ov,'გადახდის დღე':c.day});
-  (c.sched||[]).forEach((x,i)=>B.push({'სახელი გვარი':c.name,'ბინა':c.apt,'თარიღი':k.rows[i].d?dd(k.rows[i].d):'','გეგმა':x.plan,'გადახდილი':x.paid,'გადახდის ვალუტა':x.pc,'კურსი':x.rate,'ხელშ. ვალუტაში':r2(k.rows[i].p)}))});
+ else if(id=='del'&&can('del')&&confirm('ნამდვილად წავშალო ეს კლიენტი?')){try{await deleteDoc(doc(db,'clients',cur.id));cur=null;go('list')}catch(x){alert('ვერ წაიშალა: '+x.message)}}
+ else if(id=='exp'&&can('exp')){const A=[],B=[];clients.forEach(c=>{const k=calc(c);A.push({'ტიპი':KD[kd(c)],'ხედი':VW[c.view]||'','სტატუსი':ST[c.status||'sold'],'სახელი გვარი':c.name,'სართული':c.floor,'ბინა':c.apt,'ტელეფონი':c.phone,'ელფოსტა':c.email,'კვმ':c.sqm,'ფასი კვმ':c.ppsqm,'ვალუტა':c.cur,'ჯამი':k.total,'პირველადი შენატანი':k.down,'სულ მიღებული':k.rec,'დარჩენილი':k.rem,'ვადაგადაცილებული':k.ov,'გადახდის დღე':c.day});
+  (c.sched||[]).forEach((x,i)=>B.push({'სახელი გვარი':c.name,'ბინა':c.apt,'თარიღი':k.rows[i].d?dd(k.rows[i].d):'','გეგმა':x.plan,'გადახდილი':x.paid,'გადახდის თარიღი':x.pdate||'','სტატუსი':k.rows[i].tx,'გადახდის ვალუტა':x.pc,'კურსი':x.rate,'ხელშ. ვალუტაში':r2(k.rows[i].p)}))});
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(A),'კლიენტები');XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(B),'გრაფიკები');XLSX.writeFile(wb,'debitorebi_'+new Date().toISOString().slice(0,10)+'.xlsx')}});
-$('#q').oninput=renderList;
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.c){CS[t.dataset.c]=t.type=='number'?(t.value===''?'':+t.value):t.value;if(['term','sqm','pp','down'].includes(t.dataset.c))CS.pl=null;calcTab()}
+ else if(t.dataset.cp!==undefined&&CS.pl){const i=+t.dataset.cp,n=CS.pl.length,v=t.value===''?0:+t.value;CS.pl[i]=v;if(i==0&&n>2)for(let j=1;j<n-1;j++)CS.pl[j]=v;
+  if(n>1)CS.pl[n-1]=r2(r2(ctot()-(+CS.down||0))-CS.pl.slice(0,n-1).reduce((a,x)=>a+x,0));
+  document.querySelectorAll('[data-cp]').forEach((el,j)=>{if(el!==t)el.value=CS.pl[j]});calcSum()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id=='my'){monthsView(t.value);return}if(t.id=='mall'){monthsDetail(MS.cc,MS.k,false);return}if(t.dataset.k=='term'&&cur&&cur.sched.length&&(cur.status||'sold')=='sold'){gen();return}if(t.dataset.u)setDoc(doc(db,'users',t.dataset.u),{email:t.dataset.u,[t.dataset.p]:t.checked},{merge:true}).catch(x=>{alert('ვერ შეინახა: '+x.message);t.checked=!t.checked})});
+$('#q').oninput=renderList;$('#sf').onchange=renderList;$('#kf').onchange=renderList;$('#vf').onchange=renderList;['ovf','frf','rcf'].forEach(id=>$('#'+id).onchange=()=>{if($('#'+id).checked)['ovf','frf','rcf'].forEach(o=>{if(o!=id)$('#'+o).checked=false});renderList()});
+$('#fi').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true}),arr=convertSheet(XLSX,wb.Sheets[wb.SheetNames[0]]);
+  if(!arr.length){alert('ფაილში კლიენტები ვერ ვიპოვე');return}
+  if(!confirm(`ნაპოვნია ${arr.length} კლიენტი (${arr.filter(c=>c._flag).length}-ს აქვს შენიშვნა შესამოწმებელი).`+(clients.length?`\n\nბაზაში უკვე ${clients.length} კლიენტია, დუბლიკატები გაჩნდება! ჯერ გაასუფთავე ბაზა.`:'')+'\n\nჩავტვირთო?'))return;
+  for(let i=0;i<arr.length;i+=400){const b=writeBatch(db);arr.slice(i,i+400).forEach(c=>{const {_flag,...d}=c;b.set(doc(collection(db,'clients')),{...d,updatedBy:auth.currentUser.email,updatedAt:Date.now()})});await b.commit()}
+  alert('ჩაიტვირთა '+arr.length+' კლიენტი')}catch(x){alert('შეცდომა: '+x.message)}};
 $('#lf').onsubmit=async e=>{e.preventDefault();$('#err').textContent='';try{await signInWithEmailAndPassword(auth,$('#em').value.trim(),$('#pw').value)}catch(x){$('#err').textContent='არასწორი ელფოსტა ან პაროლი'}};
-onAuthStateChanged(auth,u=>{unsub&&unsub();unsub=null;if(!u){$('#me').textContent='';cur=null;return go('login')}
- $('#me').textContent=u.email;go('list');
+onAuthStateChanged(auth,u=>{unsub&&unsub();unsub=null;uunsub&&uunsub();uunsub=null;admin=false;P={};UL=[];if(!u){$('#me').textContent='';cur=null;applyRole();return go('login')}
+ $('#me').textContent=u.email;go('list');applyRole();
+ const em=u.email.toLowerCase();
+ getDocs(collection(db,'users')).then(()=>{admin=true;applyRole();uunsub=onSnapshot(collection(db,'users'),s=>{UL=s.docs.map(d=>({...d.data(),id:d.id}));if(!$('#users').classList.contains('hidden'))usersView()})})
+  .catch(()=>{uunsub=onSnapshot(doc(db,'users',em),s=>{if(!s.exists()){setDoc(doc(db,'users',em),{email:em,canSeeTotals:false}).catch(()=>{});return}const d=s.data();P={tot:d.canSeeTotals===true,fc:d.canSeeForecast===true,exp:d.canExport===true,del:d.canDelete===true};applyRole()},()=>{})});
  unsub=onSnapshot(collection(db,'clients'),s=>{clients=s.docs.map(d=>({...d.data(),id:d.id}));renderList()},x=>alert('ბაზასთან წვდომის შეცდომა: '+x.message))});
 </script></body></html>
